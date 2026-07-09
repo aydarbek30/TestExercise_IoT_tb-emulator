@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  mytb:
+    image: thingsboard/tb-postgres:latest
+    container_name: mytb
+
+    restart: always
+
+    ports:
+      - "8080:9090"
+      - "1883:1883"
+
+    environment:
+      TB_QUEUE_TYPE: in-memory
+
+    volumes:
+      - tb-data:/data
+      - tb-logs:/var/log/thingsboard
+
+volumes:
+  tb-data:
+  tb-logs:
